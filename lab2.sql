@@ -34,12 +34,9 @@ INSERT INTO Depot_Tracks_Report (depo_number, depo_name, address, contact_phone,
 SELECT d.depo_number, d.name, d.address, d.contact_phone, d.parking_spaces, d.repair_spaces
 FROM depo d
 WHERE NOT EXISTS (
-    SELECT 1 FROM tracks t 
+    SELECT 1 
+    FROM tracks t 
     WHERE t.depo_id = d.id AND t.purpose LIKE '%Ремонтный%'
-)
-AND NOT EXISTS (
-    SELECT 1 FROM Depot_Tracks_Report r 
-    WHERE r.depo_number = d.depo_number
 );
 
 ---В созданной таблице поменять местами количества парковочных и ремонтных мест во всех депо.
@@ -54,9 +51,9 @@ WHERE depo_number IN (
 );
 
 ---Посчитать количество путей и среднюю длину пути для каждого депо.
-SELECT d.name AS depo_name, 
+SELECT d.depo_number, 
        COUNT(t.track_number) AS total_tracks, 
        ROUND(AVG(t.track_length), 2) AS avg_length
 FROM depo d
 LEFT JOIN tracks t ON d.id = t.depo_id
-GROUP BY d.id, d.name;
+GROUP BY d.depo_number;
