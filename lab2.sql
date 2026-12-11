@@ -49,7 +49,6 @@ SELECT
 FROM depo d
 LEFT JOIN tracks t 
     ON d.depo_number = t.depo_number 
-    AND t.purpose NOT LIKE '%Ремонтный%'
 WHERE 
     NOT EXISTS (
         SELECT 1 
