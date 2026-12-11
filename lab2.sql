@@ -55,7 +55,8 @@ WHERE
     AND NOT EXISTS (
         SELECT 1 
         FROM Depot_Tracks_Report r 
-        WHERE r.depo_number = d.depo_number
+        WHERE r.depo_number = d.depo_number 
+          AND r.track_number IS NULL
     );
 
 ---В созданной таблице поменять местами количества парковочных и ремонтных мест во всех депо.
