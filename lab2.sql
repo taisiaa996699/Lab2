@@ -30,14 +30,43 @@ JOIN tracks t ON d.depo_number = t.depo_number
 WHERE t.is_track_free = TRUE AND t.is_electrified = TRUE;
 
 ---Добавить в созданную таблицу депо, в которых нет ни одного пути для ремонта трамваев.
-INSERT INTO Depot_Tracks_Report (depo_number, depo_name, address, contact_phone, parking_spaces, repair_spaces)
-SELECT d.depo_number, d.name, d.address, d.contact_phone, d.parking_spaces, d.repair_spaces
+INSERT INTO Depot_Tracks_Report (
+    depo_number, 
+    depo_name, 
+    address, 
+    contact_phone, 
+    parking_spaces, 
+    repair_spaces,
+    track_number,
+    purpose,
+    track_length,
+    is_track_free,
+    is_electrified
+)
+SELECT 
+    d.depo_number, 
+    d.name, 
+    d.address, 
+    d.contact_phone, 
+    d.parking_spaces, 
+    d.repair_spaces,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL 
 FROM depo d
-WHERE NOT EXISTS (
-    SELECT 1 
-    FROM tracks t 
-    WHERE t.depo_id = d.id AND t.purpose LIKE '%Ремонтный%'
-);
+WHERE 
+    NOT EXISTS (
+        SELECT 1 
+        FROM tracks t 
+        WHERE t.depo_number = d.depo_number AND t.purpose LIKE '%Ремонтный%'
+    )
+    AND NOT EXISTS (
+        SELECT 1 
+        FROM Depot_Tracks_Report r 
+        WHERE r.depo_number = d.depo_number
+    );
 
 ---В созданной таблице поменять местами количества парковочных и ремонтных мест во всех депо.
 UPDATE Depot_Tracks_Report 
