@@ -49,15 +49,9 @@ SELECT
 FROM depo d
 LEFT JOIN tracks t 
     ON d.depo_number = t.depo_number 
-    AND t.purpose NOT LIKE '%Ремонтный%' -- Исключаем ремонтные пути из джойна
+    AND t.purpose NOT LIKE '%Ремонтный%'
 WHERE 
     NOT EXISTS (
-        SELECT 1 
-        FROM tracks t2 
-        WHERE t2.depo_number = d.depo_number 
-          AND t2.purpose LIKE '%Ремонтный%'
-    )
-    AND NOT EXISTS (
         SELECT 1 
         FROM Depot_Tracks_Report r 
         WHERE r.depo_number = d.depo_number 
